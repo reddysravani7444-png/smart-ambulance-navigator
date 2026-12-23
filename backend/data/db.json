@@ -1,0 +1,12 @@
+{
+  "hospitals": [
+    {"id":"H001","name":"City Care Hospital","specialties":["General","Cardiology","Trauma"],"bedsAvailable":8,"lat":12.9716,"lng":77.5946,"phone":"080-40000001"},
+    {"id":"H002","name":"Green Valley Medical Centre","specialties":["General","Orthopedics","Neurology"],"bedsAvailable":5,"lat":12.9982,"lng":77.5921,"phone":"080-40000002"},
+    {"id":"H003","name":"Starlight Emergency Hospital","specialties":["General","Trauma","Cardiology"],"bedsAvailable":3,"lat":12.9568,"lng":77.6102,"phone":"080-40000003"}
+  ],
+  "ambulances": [
+    {"id":"A001","vehicleNo":"KA01AB1234","driver":"Ravi Kumar","status":"Available","lat":12.9698,"lng":77.6000},
+    {"id":"A002","vehicleNo":"KA03CD5678","driver":"Suresh Rao","status":"Available","lat":12.9850,"lng":77.5800}
+  ],
+  "trips": []
+}
