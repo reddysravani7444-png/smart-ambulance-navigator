@@ -17,7 +17,7 @@ async function completeTrip(req, res, next) {
     const trip = await Trip.findOneAndUpdate(
       { _id: req.params.id, status: 'dispatched' },
       { status: 'completed', completedAt: new Date() },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!trip) {
       const exists = await Trip.exists({ _id: req.params.id });

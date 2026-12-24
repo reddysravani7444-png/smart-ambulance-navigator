@@ -46,5 +46,14 @@ window.completeTrip=async id=>{try{await request('/trips/'+id+'/complete',{metho
  $('logoutButton').addEventListener('click',()=>{localStorage.removeItem('smartAmbulanceToken');localStorage.removeItem('smartAmbulanceUser');currentUser=null;updateAccountUI();refresh()});
 $('hospitalForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),v=Object.fromEntries(f);v.specialties=v.specialties.split(',').map(x=>x.trim()).filter(Boolean);v.bedsAvailable=Number(v.bedsAvailable);v.lat=Number(v.lat);v.lng=Number(v.lng);try{await request('/hospitals',{method:'POST',body:JSON.stringify(v)});e.target.reset();refresh()}catch(err){alert(err.message)}});
 $('ambulanceForm').addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.lat=Number(v.lat);v.lng=Number(v.lng);try{await request('/ambulances',{method:'POST',body:JSON.stringify(v)});e.target.reset();refresh()}catch(err){alert(err.message)}});
+$('useLocationButton').addEventListener('click',()=>{
+ if(!navigator.geolocation){alert('Geolocation is not supported by this browser.');return;}
+ navigator.geolocation.getCurrentPosition(position=>{
+  document.querySelector('[name="patientLat"]').value=position.coords.latitude.toFixed(6);
+  document.querySelector('[name="patientLng"]').value=position.coords.longitude.toFixed(6);
+  const pickup=document.querySelector('[name="pickupLocation"]');
+  if(!pickup.value) pickup.value='Current mobile device location';
+ },()=>alert('Location permission was denied or unavailable.'),{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+});
 $('dispatchForm').addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.patientLat=Number(v.patientLat);v.patientLng=Number(v.patientLng);try{const d=await request('/dispatch',{method:'POST',body:JSON.stringify(v)});$('dispatchResult').innerHTML=`<div class="success"><b>Ambulance dispatched successfully (simulation)</b><p>Ambulance: ${escapeHTML(d.ambulance.vehicleNo)} · Driver: ${escapeHTML(d.ambulance.driver)}</p><p>Recommended hospital: ${escapeHTML(d.hospital.name)}</p><p>Estimated distance: ${escapeHTML(d.trip.distanceKm)} km · Estimated time: ${escapeHTML(d.trip.etaMinutes)} minutes</p><p class="muted">ETA is a simple distance-based estimate, not live traffic data.</p></div>`;refresh()}catch(err){$('dispatchResult').innerHTML=`<div class="error">${escapeHTML(err.message)}</div>`}});
 initMap();updateAccountUI();validateSavedLogin().then(refresh);setInterval(refresh,20000);

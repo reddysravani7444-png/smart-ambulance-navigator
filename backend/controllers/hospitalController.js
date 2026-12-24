@@ -33,7 +33,7 @@ async function createHospital(req, res, next) {
 async function updateHospital(req, res, next) {
   try {
     const hospital = await Hospital.findByIdAndUpdate(req.params.id, req.body, {
-      new: true, runValidators: true
+      returnDocument: 'after', runValidators: true
     });
     if (!hospital) return res.status(404).json({ error: 'Hospital not found.' });
     return res.json(hospitalResponse(hospital));
@@ -47,7 +47,7 @@ async function updateBeds(req, res, next) {
     const hospital = await Hospital.findByIdAndUpdate(
       req.params.id,
       { availableBeds: req.body.availableBeds },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!hospital) return res.status(404).json({ error: 'Hospital not found.' });
     return res.json(hospitalResponse(hospital));

@@ -55,7 +55,7 @@ async function ensureAdmin() {
       $set: { name: ADMIN_NAME || 'Administrator', password: passwordHash, role: 'admin' },
       $setOnInsert: { email: ADMIN_EMAIL.toLowerCase() }
     },
-    { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
+    { upsert: true, returnDocument: 'after', runValidators: true, setDefaultsOnInsert: true }
   );
 }
 

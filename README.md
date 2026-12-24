@@ -47,6 +47,21 @@ On the first database connection, each empty hospital or ambulance collection
 is seeded from `backend/data/db.json`. MongoDB then becomes the live data store;
 changing the JSON file later does not overwrite existing database records.
 
+## 2.1 Open from another mobile device
+
+The Express server listens on all network interfaces. Connect the phone and
+computer to the same Wi-Fi network, then open:
+
+```text
+http://10.205.204.91:3000
+```
+
+Your local IP may change after reconnecting. Check it with:
+
+```powershell
+ipconfig
+```
+
 ## 3. Deploy to Render
 
 The root `render.yaml` defines a free Node.js web service with `/api/health` as

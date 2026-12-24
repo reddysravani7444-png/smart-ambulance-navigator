@@ -44,7 +44,10 @@ async function startServer() {
   }
   await connectDB();
   const port = process.env.PORT || 3000;
-  app.listen(port, () => console.log(`Smart Ambulance Navigator running at http://localhost:${port}`));
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`Smart Ambulance Navigator running on port ${port}`);
+    console.log(`Local: http://localhost:${port}`);
+  });
 }
 
 if (require.main === module) {

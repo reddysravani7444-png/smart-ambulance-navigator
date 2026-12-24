@@ -103,7 +103,7 @@ async function dispatchEmergency(emergency) {
   const claimedEmergency = await Emergency.findOneAndUpdate(
     { _id: emergency._id, status: 'requested' },
     { status: 'dispatching' },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!claimedEmergency) {
     throw Object.assign(new Error('This emergency is already being dispatched or is no longer waiting.'), { status: 409 });
@@ -116,7 +116,7 @@ async function dispatchEmergency(emergency) {
       assignedAmbulance = await Ambulance.findOneAndUpdate(
         { _id: candidate.record._id, status: 'available' },
         { status: 'on_trip' },
-        { new: true }
+        { returnDocument: 'after' }
       );
       if (assignedAmbulance) break;
     }

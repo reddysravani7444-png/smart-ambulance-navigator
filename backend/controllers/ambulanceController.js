@@ -25,7 +25,7 @@ async function updateAmbulance(req, res, next) {
       ? { _id: req.params.id, status: { $in: ['available', 'maintenance'] } }
       : { _id: req.params.id };
     const ambulance = await Ambulance.findOneAndUpdate(filter, req.body, {
-      new: true, runValidators: true
+      returnDocument: 'after', runValidators: true
     });
     if (!ambulance) {
       const exists = await Ambulance.exists({ _id: req.params.id });
@@ -44,7 +44,7 @@ async function updateAvailability(req, res, next) {
     const ambulance = await Ambulance.findOneAndUpdate(
       { _id: req.params.id, status: { $in: ['available', 'maintenance'] } },
       { status: req.body.status },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!ambulance) {
       const exists = await Ambulance.exists({ _id: req.params.id });
